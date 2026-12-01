@@ -90,7 +90,7 @@
       "name": "Patrick Dorgu",
       "shirtNumber": 13,
       "active": true,
-      "unavailableUntilCleared": true
+      "unavailableUntilCleared": false
     },
     {
       "id": "fcb1eaae-7f56-4518-b235-617fe5a9c589",
@@ -146,7 +146,7 @@
       "name": "Luke Shaw",
       "shirtNumber": 23,
       "active": true,
-      "unavailableUntilCleared": true
+      "unavailableUntilCleared": false
     },
     {
       "id": "f941bb0a-5f45-4ae2-aa88-ae45ffd16be1",
@@ -1071,6 +1071,11 @@
     {
       "fixtureId": "70e89caf-810d-4888-85f0-b84f77d5143d",
       "playerId": "e51fafae-f2fb-4275-a38e-f9e079baa042",
+      "status": "unavailable"
+    },
+    {
+      "fixtureId": "96336ca0-6376-45a3-8f52-310bd00a6273",
+      "playerId": "7de75ec2-7805-4f04-b465-6a5806bd7a9f",
       "status": "unavailable"
     }
   ]
