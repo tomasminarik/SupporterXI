@@ -995,6 +995,25 @@
         }
       },
       "overrides": {}
+    },
+    {
+      "id": "409499ef-1045-4d6e-a58b-9e6a2c9f55e0",
+      "source": {
+        "kind": "football-data.org",
+        "providerId": "560918"
+      },
+      "values": {
+        "opponent": "Fulham FC",
+        "venue": "home",
+        "competition": "Premier League",
+        "round": "Matchday 38",
+        "status": "scheduled",
+        "kickoff": {
+          "kind": "confirmed",
+          "at": "2027-05-30T15:00:00Z"
+        }
+      },
+      "overrides": {}
     }
   ],
   "featuredFixtureId": null,
