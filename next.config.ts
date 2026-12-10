@@ -31,6 +31,11 @@ const adminHeaders = [{ key: 'Referrer-Policy', value: 'no-referrer' }, noindex]
 const nextConfig: NextConfig = {
   // Preserve the repository's user-owned AGENTS.md during local development.
   agentRules: false,
+  experimental: {
+    // Since 16.5 the upgrade reminder also writes a block into AGENTS.md, and it can stop a build run by
+    // a coding agent. Dependabot reports security releases instead.
+    agentUpgrade: false,
+  },
   poweredByHeader: false,
   // Usage tracking goes through our own domain to PostHog's EU servers (src/proxy.ts), whose addresses
   // end in a slash that must survive.
