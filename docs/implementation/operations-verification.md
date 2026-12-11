@@ -72,3 +72,5 @@ Dependency review during the drill: `npm audit --omit=dev` reported zero vulnera
 Keep the repository-scoped content token renewal due before its recorded 7 November 2026 expiry on the operational checklist. Credentials remain in service settings, not this document.
 
 After operational preparation, implement both PNG sizes and then run the full MVP-01–15 release checks, including actual mobile Safari, Android Chrome and a screen-reader journey.
+
+Done: the final MVP-01–15 checks ran on supporterxi.com on 11 December 2026; see the [release record](release-record.md). The phone checks were done by the user on 9 October 2026, and the manual screen-reader pass was made optional the same day.
