@@ -38,4 +38,6 @@ On 10 October 2026, after PR #14 merged, the existing GitHub OAuth app's homepag
 
 The manual device tests and operational recovery drills are already recorded in the existing verification documents. The user waived the second-account drill; do not call that drill passed. Remaining domain and deployment steps must be verified before declaring launch complete.
 
+**Launch complete (11 December 2026):** the MVP-01–15 checks were run on supporterxi.com and all pass; see the [release record](release-record.md).
+
 Post-cutover checks: `/robots.txt` allows the builder and excludes `/gaffer`, `/api/`, and `/dev/`, with https://supporterxi.com as host. Anonymous admin content requests still return the administrator sign-in rejection. Existing sessions on the old origin do not migrate; sign in again on supporterxi.com.
