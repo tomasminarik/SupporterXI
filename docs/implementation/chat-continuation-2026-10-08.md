@@ -1,5 +1,7 @@
 # Chat continuation — 8 October 2026
 
+> **Historical record.** This file is a chat handoff from 8 October 2026. It is kept for history only and its status statements are out of date. For the current state read [README.md](../../README.md) and the [release record](release-record.md).
+
 This is the latest conversation summary. Read `AGENTS.md`, `README.md`, all active authoritative documents in the README's reading order, and this file before continuing. Older dated sections in `new-chat-handoff.md` preserve planning history and contain superseded status statements.
 
 ## Current application

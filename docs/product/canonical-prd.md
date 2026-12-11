@@ -1,6 +1,7 @@
 # Supporter XI — next-match starting XI builder — MVP PRD
 
 **Version:** 2.1 — 9 October 2026 (2.0: 22 September 2026).
+**Status note, 11 December 2026:** the status lines about the domain, PNG export and the mobile layout were brought up to date; no scope changed.
 **Status:** Agreed scope, replacing the original MVP now preserved as MVP+. Version 2.1 records the approved product name, the redesigned visual direction, the preselected starting formation and the build order for PNG export; see [the UI redesign handoff](../design/ui-redesign-handoff.md).
 **Authority:** User decisions in the project conversation take precedence. This document separates agreed behaviour from remaining narrow edge decisions.
 
@@ -62,11 +63,11 @@ Export one complete, structurally valid XI as PNG. Incomplete lineups cannot pro
 
 Sizes decided by the user on 9 October 2026: Square 1080 × 1080 and Portrait 1080 × 1920 use a bird's-eye pitch; Landscape 1920 × 1080 uses the landscape pitch of the desktop builder. The earlier 4:5 size (1080 × 1350) was replaced by Square. The entry point in the builder is labelled "Share your XI".
 
-PNG export is built only after the UI redesign is finished.
+PNG export was built after the UI redesign, as planned, and is live (code in `src/share/`; see [sharing verification](../implementation/sharing-verification.md)).
 
 No shareable lineup URLs, URL-encoded lineups, URL shortener, uploaded image storage or personalized link previews. Download is the baseline; native file sharing may be used where supported without being the only delivery method.
 
-Use original visual assets. No club crests, player photographs or licensed kit reproductions. The approved product name is **Supporter XI** (approved 9 October 2026), with the pill logo recorded in the UI redesign handoff. The user had supporterxi.com printed on the share image (9 October 2026); the domain is not yet connected to the site.
+Use original visual assets. No club crests, player photographs or licensed kit reproductions. The approved product name is **Supporter XI** (approved 9 October 2026), with the pill logo recorded in the UI redesign handoff. The user had supporterxi.com printed on the share image (9 October 2026). The domain has been connected to the site since 10 October 2026; see [domain launch](../implementation/domain-launch.md).
 
 ## 7. Administration and imports
 
@@ -89,7 +90,7 @@ The 9 October 2026 redesign replaces the earlier tactical-whiteboard, top-down d
 - Empty positions are red markers on the pitch. A filled position is a red pill with the shirt number and surname, the same size everywhere on the pitch, with the role in full beneath it.
 - The squad is a full-width row below the pitch, showing shirt number and surname.
 - One red is used throughout; the share action is yellow.
-- Mobile: a bird's-eye portrait pitch. The mobile layout is not yet designed.
+- Mobile: a bird's-eye portrait pitch with a tap flow, built in UI slice 3; see [UI slice 3 verification](../implementation/ui-slice-3-verification.md).
 
 Desktop supports drag and click placement; mobile supports the complete loop through tapping; keyboard supports all core operations. Visible focus, meaningful non-colour states, clear error announcements, reduced motion and WCAG 2.2 AA targets remain.
 

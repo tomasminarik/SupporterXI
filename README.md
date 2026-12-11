@@ -1,10 +1,10 @@
 # Starting XI builder — implementation handoff
 
-**Updated:** 9 October 2026. **Stage:** Builder, administration, fixture import, operational recovery and PNG export built; the admin restyle and connecting supporterxi.com (both with Codex) remain.
+**Updated:** 11 December 2026. **Stage:** Launched. Builder (desktop and mobile), administration with the Ant Design restyle, fixture import, operational recovery and PNG export are built, and the site is live on supporterxi.com. The MVP-01–15 release checks passed on 11 December 2026; see the [release record](docs/implementation/release-record.md).
 
 The current MVP is a next-match lineup builder with optional roles, browser-local memory, PNG export, and an administrator backoffice. There are no supporter accounts, Community XI, public lineup links, archives, or T-90 lock.
 
-Starting in a new chat? Read the [implementation handoff](docs/implementation/new-chat-handoff.md) for current state, seed data, remaining decisions and the first implementation slice, then follow the authoritative reading order below.
+Start with the authoritative reading order below. The [implementation handoff](docs/implementation/new-chat-handoff.md) (22 September 2026) and the [8 October chat continuation](docs/implementation/chat-continuation-2026-10-08.md) are historical records of how the build got here; their status statements are out of date.
 
 ## Read in this order
 
@@ -30,9 +30,9 @@ The active formation and role catalogues retain their original taxonomy. The rol
 
 The [initial squad](docs/product/initial-squad.md) contains 36 numbered players transcribed from the user's screenshots. Its linked JSON is the seed source; it does not change the formation/role catalogue or decide pending admin validation policies.
 
-The product name is **Supporter XI**, approved by the user on 9 October 2026. The user had supporterxi.com printed on the share image (9 October 2026); the domain is not yet connected to the site. `docs/research/naming.md` was missing at the audit and remains unavailable; do not fabricate it or treat Eleven Verdict as approved.
+The product name is **Supporter XI**, approved by the user on 9 October 2026. The user had supporterxi.com printed on the share image (9 October 2026). The domain was connected to the site on 10 October 2026; see [domain launch](docs/implementation/domain-launch.md). `docs/research/naming.md` was missing at the audit and remains unavailable; do not fabricate it or treat Eleven Verdict as approved.
 
-A UI redesign was agreed on 9 October 2026 and is live for the desktop and mobile builder (slices 1 to 3 and motion). Read the [UI redesign handoff](docs/design/ui-redesign-handoff.md) before changing any interface code. Two pieces remain: the admin restyle (slice 4, assigned to Codex) and sharing, the PNG export behind "Share your XI" (assigned to Claude; start from the [sharing handoff](docs/design/sharing-handoff.md)). Sharing is built in three sizes (square, portrait, landscape); see [sharing verification](docs/implementation/sharing-verification.md). Since 10 October 2026 a match locks 15 minutes after kickoff and the next one takes over at 120 minutes; see [match lock verification](docs/implementation/match-lock-verification.md). Later polish (logo order, phone header, desktop labels, search indexing that switches on with the domain) is in [polish verification](docs/implementation/ui-polish-verification.md). The images print supporterxi.com at the user's direction; that domain is not yet connected to the site.
+A UI redesign was agreed on 9 October 2026 and is live for the desktop and mobile builder (slices 1 to 3 and motion). Read the [UI redesign handoff](docs/design/ui-redesign-handoff.md) before changing any interface code. The admin restyle (slice 4) is done; see [admin restyle verification](docs/implementation/admin-restyle-verification.md). Sharing, the PNG export behind "Share your XI" (code in `src/share/`, design in the [sharing handoff](docs/design/sharing-handoff.md)), is built in three sizes (square, portrait, landscape); see [sharing verification](docs/implementation/sharing-verification.md). Since 10 October 2026 a match locks 15 minutes after kickoff and the next one takes over at 120 minutes; see [match lock verification](docs/implementation/match-lock-verification.md). Later polish (logo order, phone header, desktop labels, search indexing that switches on with the domain) is in [polish verification](docs/implementation/ui-polish-verification.md). The images print supporterxi.com at the user's direction; that is the live address.
 
 A design system was agreed on 10 October 2026: its values are in `src/design/`, the live reference is at `/gameplan` (public, never indexed), and the record and remaining steps are in [the design system document](docs/design/design-system.md). Use its tokens for any new public interface; the admin is outside it.
 
