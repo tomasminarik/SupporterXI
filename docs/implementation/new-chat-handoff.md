@@ -1,5 +1,7 @@
 # New-chat implementation handoff
 
+> **Historical record.** This file is a chat handoff from 22 September 2026 (with progress notes up to 9 October 2026). It is kept for history only and its status statements are out of date. For the current state read [README.md](../../README.md) and the [release record](release-record.md).
+
 **Prepared:** 22 September 2026.
 **Project directory:** `/Users/tomasminarik/SupporterXI`
 **Purpose:** Start implementation in a new chat without depending on the previous conversation.
