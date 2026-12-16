@@ -1,7 +1,7 @@
 /* Pitch, markers and squad row (docs/design/reference/full-xi-pills.dc.html).
    --k scales the 1160 × 760 design to narrower desktop windows; markers keep their size. */
 .sx-pitch { --k: 1; position: relative; height: calc(560px * var(--k)); margin: 8px 0 calc(28px * var(--k)); }
-.sx-formation { position: absolute; left: 50%; top: calc(74px * var(--k)); transform: translateX(-50%); z-index: 1; height: 48px; padding: 0 18px; background: var(--sx-surface); border: 1px solid var(--sx-edge-strong); color: var(--sx-text); cursor: pointer; display: flex; align-items: center; gap: 12px; font: 800 24px var(--sx-font-display); white-space: nowrap; }
+.sx-formation { position: absolute; left: 50%; top: calc(74px * var(--k)); transform: translateX(-50%); z-index: var(--sx-layer-raised); height: 48px; padding: 0 18px; background: var(--sx-surface); border: 1px solid var(--sx-edge-strong); color: var(--sx-text); cursor: pointer; display: flex; align-items: center; gap: var(--sx-space-3); font: 800 24px var(--sx-font-display); white-space: nowrap; }
 .sx-formation:hover, .sx-formation[aria-expanded=true] { border-color: var(--sx-text); }
 .sx-glow { position: absolute; left: 50%; top: calc(130px * var(--k)); width: calc(1000px * var(--k)); height: calc(130px * var(--k)); transform: translateX(-50%); background: radial-gradient(ellipse, rgba(150,190,150,.13), rgba(150,190,150,0) 70%); }
 .sx-floor-shadow { position: absolute; left: 50%; bottom: calc(8px * var(--k)); width: calc(1240px * var(--k)); height: calc(70px * var(--k)); transform: translateX(-50%); background: rgba(0,0,0,.8); filter: blur(26px); border-radius: 50%; }
@@ -25,7 +25,7 @@
 .sx-shadow { position: absolute; height: 24px; border-radius: 50%; background: rgba(0,0,0,.5); filter: blur(6px); transform: translate(-24px, -50%); }
 .sx-shadow-empty { width: 44px; height: 26px; background: rgba(0,0,0,.45); filter: blur(4px); transform: translate(-50%, -50%); }
 
-.sx-overlay { position: absolute; left: 50%; bottom: calc(52px * var(--k)); width: calc(1160px * var(--k)); height: calc(760px * var(--k)); transform: translateX(-50%); z-index: 2; pointer-events: none; }
+.sx-overlay { position: absolute; left: 50%; bottom: calc(52px * var(--k)); width: calc(1160px * var(--k)); height: calc(760px * var(--k)); transform: translateX(-50%); z-index: var(--sx-layer-players); pointer-events: none; }
 .sx-overlay .sx-flat { display: none; }
 .sx-furniture { position: absolute; inset: 0; width: 100%; height: 100%; fill: none; stroke-linejoin: round; }
 .sx-furniture .net { fill: rgba(255,255,255,.16); stroke: rgba(255,255,255,.45); stroke-width: 1; }
@@ -54,20 +54,20 @@
 .sx-pill[data-side=left] { align-items: flex-end; transform: translate(calc(17px - 100%), -16px); }
 .sx-pill[data-side=left][data-tag=above] { transform: translate(calc(17px - 100%), -38px); }
 .sx-pill[data-side=left] .sx-pill-body { flex-direction: row-reverse; padding: 0 2px 0 13px; }
-.sx-pill[data-side=left] .sx-tags { margin: 0 8px 0 0; }
+.sx-pill[data-side=left] .sx-tags { margin: 0 var(--sx-space-2) 0 0; }
 .sx-shadow[data-side=left] { transform: translate(calc(24px - 100%), -50%); }
-.sx-tags { display: flex; gap: 4px; margin-left: 8px; }
+.sx-tags { display: flex; gap: var(--sx-space-1); margin-left: var(--sx-space-2); }
 .sx-unavailable[aria-expanded=true] .sx-pill-body { background: var(--sx-white); }
 
 /* Pill menu, opened beside the pill: the role as a pickable list with definitions, then remove. */
-.sx-menu-layer { position: absolute; left: 50%; bottom: calc(52px * var(--k)); width: calc(1160px * var(--k)); height: calc(760px * var(--k)); transform: translateX(-50%); z-index: 6; pointer-events: none; }
-.sx-menu { position: absolute; left: var(--mx); top: var(--my); width: 340px; max-height: 500px; display: flex; flex-direction: column; pointer-events: auto; padding: 0 16px 16px; font-size: var(--sx-text-body-s); color: var(--sx-text); }
-.sx-menu-head { flex: none; display: flex; align-items: center; justify-content: space-between; gap: 8px; min-height: 52px; }
+.sx-menu-layer { position: absolute; left: 50%; bottom: calc(52px * var(--k)); width: calc(1160px * var(--k)); height: calc(760px * var(--k)); transform: translateX(-50%); z-index: var(--sx-layer-menu); pointer-events: none; }
+.sx-menu { position: absolute; left: var(--mx); top: var(--my); width: 340px; max-height: 500px; display: flex; flex-direction: column; pointer-events: auto; padding: 0 var(--sx-space-4) var(--sx-space-4); font-size: var(--sx-text-body-s); color: var(--sx-text); }
+.sx-menu-head { flex: none; display: flex; align-items: center; justify-content: space-between; gap: var(--sx-space-2); min-height: 52px; }
 .sx-menu h2 { margin: 0; font: 800 var(--sx-text-display-s)/1.1 var(--sx-font-display); text-transform: uppercase; letter-spacing: 0; }
 .sx-menu h2:focus { outline: none; }
 /* The cross sits on the content's right edge; its 44px target extends past it. */
 .sx-menu .sx-close { margin-right: -15px; }
-.sx-menu-note { margin: 0 0 12px; font-size: var(--sx-text-caption); line-height: 1.45; color: var(--sx-text-soft); }
+.sx-menu-note { margin: 0 0 var(--sx-space-3); font-size: var(--sx-text-caption); line-height: 1.45; color: var(--sx-text-soft); }
 /* Long role lists scroll between the fixed title and the remove action. */
 .sx-menu-foot { flex: none; margin-top: 10px; padding-top: 14px; border-top: 1px solid var(--sx-edge); display: flex; align-items: center; gap: 14px; }
 .sx-menu-foot .sx-secondary { flex: none; min-height: var(--sx-control-s); padding: 0 14px; background: transparent; }
@@ -75,7 +75,7 @@
 
 /* Pointer drag: a pill follows the cursor and the nearest position lights up. */
 body.sx-dragging, body.sx-dragging * { cursor: grabbing !important; user-select: none; }
-.sx-ghost { position: fixed; z-index: 30; pointer-events: none; transform: translate(-17px, -16px) rotate(-3deg); }
+.sx-ghost { position: fixed; z-index: var(--sx-layer-drag); pointer-events: none; transform: translate(-17px, -16px) rotate(-3deg); }
 .sx-ghost .sx-pill-body { box-shadow: var(--sx-shadow-panel); }
 .sx-empty[data-drop=true] { background: var(--sx-white); color: var(--sx-club-pressed); outline: 3px dashed var(--sx-white); outline-offset: 5px; transform: translate(-50%, -50%) scale(1.15); }
 .sx-pill[data-drop=true] .sx-pill-body { outline: 3px dashed var(--sx-white); outline-offset: 4px; }
@@ -84,8 +84,8 @@ body.sx-dragging, body.sx-dragging * { cursor: grabbing !important; user-select:
 .sx-pill, .sx-card { user-select: none; -webkit-user-select: none; }
 
 /* Squad row */
-.sx-squad { padding: 8px 32px 28px; }
-.sx-squad-head { max-width: 1376px; margin: 0 auto 14px; display: flex; align-items: center; gap: 8px 18px; flex-wrap: wrap; }
+.sx-squad { padding: var(--sx-space-2) var(--sx-space-8) 28px; }
+.sx-squad-head { max-width: 1376px; margin: 0 auto 14px; display: flex; align-items: center; gap: var(--sx-space-2) 18px; flex-wrap: wrap; }
 .sx-squad-head h2 { margin: 0; font: 800 var(--sx-text-display-m) var(--sx-font-display); text-transform: uppercase; letter-spacing: 0; }
 .sx-squad-head h2:focus { outline: none; }
 .sx-count { color: var(--sx-text-quiet); font-size: var(--sx-text-body-m); }
@@ -94,8 +94,8 @@ body.sx-dragging, body.sx-dragging * { cursor: grabbing !important; user-select:
 .sx-search:has(input:focus-visible) { outline: var(--sx-focus-ring); outline-offset: var(--sx-focus-offset); }
 .sx-search input { background: transparent; border: 0; outline: 0; color: var(--sx-text); font: 400 var(--sx-text-body-m) var(--sx-font-body); width: 180px; }
 .sx-search input::placeholder { color: var(--sx-text-quiet); }
-.sx-cards { position: relative; max-width: 1376px; margin: 0 auto; display: flex; gap: 10px; overflow-x: auto; padding: 4px 4px 12px; scrollbar-color: var(--sx-edge-strong) transparent; }
-.sx-card { flex: 0 0 112px; width: 112px; height: 104px; padding: 12px 14px; cursor: grab; display: flex; flex-direction: column; justify-content: space-between; font-family: var(--sx-font-body); }
+.sx-cards { position: relative; max-width: 1376px; margin: 0 auto; display: flex; gap: 10px; overflow-x: auto; padding: var(--sx-space-1) var(--sx-space-1) var(--sx-space-3); scrollbar-color: var(--sx-edge-strong) transparent; }
+.sx-card { flex: 0 0 112px; width: 112px; height: 104px; padding: var(--sx-space-3) 14px; cursor: grab; display: flex; flex-direction: column; justify-content: space-between; font-family: var(--sx-font-body); }
 .sx-card[aria-pressed=true] .sx-card-no { color: var(--sx-club-pressed); }
 .sx-card-no { font: 800 var(--sx-text-display-l)/1 var(--sx-font-display); color: var(--sx-club); }
 .sx-card-name { font-size: var(--sx-text-body-m); font-weight: 500; line-height: 1.2; overflow-wrap: anywhere; }
@@ -103,17 +103,17 @@ body.sx-dragging, body.sx-dragging * { cursor: grabbing !important; user-select:
 .sx-card-out, .sx-card-out:hover { cursor: not-allowed; background: transparent; border: 1px dashed var(--sx-edge-strong); color: var(--sx-text-quiet); }
 .sx-card-out .sx-card-no { color: var(--sx-text-quiet); }
 .sx-card-flag { display: block; margin-top: 2px; font-size: var(--sx-text-body-s); font-weight: 400; }
-.sx-empty-list { color: var(--sx-text-quiet); margin: 12px 0; }
+.sx-empty-list { color: var(--sx-text-quiet); margin: var(--sx-space-3) 0; }
 
 /* Formation picker: opens above its button so the pitch stays in view; hovering or
    arrowing through a formation previews it on the real pitch. */
-.sx-picker { position: absolute; left: 50%; bottom: calc(100% - 74px * var(--k) + 10px); transform: translateX(-50%); z-index: 8; width: min(760px, calc(100vw - 32px)); padding: 16px 18px 14px; }
+.sx-picker { position: absolute; left: 50%; bottom: calc(100% - 74px * var(--k) + 10px); transform: translateX(-50%); z-index: var(--sx-layer-picker); width: min(760px, calc(100vw - 32px)); padding: var(--sx-space-4) 18px 14px; }
 .sx-picker-groups { display: grid; grid-template-columns: 2fr 1fr 1fr; gap: 18px; }
-.sx-picker-group h3 { margin: 0 0 8px; }
+.sx-picker-group h3 { margin: 0 0 var(--sx-space-2); }
 .sx-chips { display: grid; grid-template-columns: repeat(auto-fill, minmax(120px, 1fr)); gap: 6px; }
 .sx-chip { min-height: var(--sx-control-s); padding: 0 10px; background: var(--sx-page); font: 800 19px var(--sx-font-display); text-align: left; cursor: pointer; white-space: nowrap; }
 .sx-chip:not([aria-pressed=true]):hover, .sx-chip[data-preview=true] { border-color: var(--sx-text); background: var(--sx-surface-active); }
-.sx-picker-note { margin: 12px 0 0; min-height: 40px; font-size: var(--sx-text-body-s); line-height: 1.45; color: var(--sx-text-soft); }
+.sx-picker-note { margin: var(--sx-space-3) 0 0; min-height: 40px; font-size: var(--sx-text-body-s); line-height: 1.45; color: var(--sx-text-soft); }
 .sx-picker-note strong { color: var(--sx-text); }
 .sx-marker { transition: left var(--sx-duration-standard) ease, top var(--sx-duration-standard) ease; }
 .sx-previewing .sx-marker { pointer-events: none; }
@@ -126,7 +126,7 @@ body.sx-dragging, body.sx-dragging * { cursor: grabbing !important; user-select:
    name and the full role stacked beneath. The squad and the player menu are sheets fixed to the bottom of the
    screen, so picking never means scrolling away from the pitch. */
 @media (max-width: 899px) {
-  .sx-pitch { height: auto; padding: 0 16px; margin: 20px 0 0; }
+  .sx-pitch { height: auto; padding: 0 var(--sx-space-4); margin: 20px 0 0; }
   .sx-formation { position: relative; left: auto; top: auto; transform: none; width: 100%; justify-content: space-between; margin: 0 0 14px; }
   .sx-count-total { display: none; }
   .sx-picker { transform: none; }
@@ -137,14 +137,14 @@ body.sx-dragging, body.sx-dragging * { cursor: grabbing !important; user-select:
   .sx-picker-note { min-height: 60px; margin-top: 10px; }
   .sx-picker-note .sx-touch-only { display: inline; }
   .sx-picker-confirm[data-idle] { visibility: hidden; }
-  .sx-picker-confirm { display: flex; gap: 8px; margin-top: 12px; }
+  .sx-picker-confirm { display: flex; gap: var(--sx-space-2); margin-top: var(--sx-space-3); }
   .sx-picker-confirm button { flex: 1; }
   .sx-glow, .sx-floor-shadow, .sx-scene, .sx-furniture { display: none; }
   /* Taller than a real pitch so that every line of the formation has room for its labels. */
-  .sx-overlay { position: relative; left: auto; bottom: auto; transform: none; width: 100%; max-width: 460px; height: auto; margin: 0 auto 24px; aspect-ratio: 100 / 185; container-type: inline-size; --label: clamp(48px, 17.4cqw, 84px); }
-  .sx-overlay .sx-flat { display: block; position: absolute; inset: 0; z-index: 0; }
+  .sx-overlay { position: relative; left: auto; bottom: auto; transform: none; width: 100%; max-width: 460px; height: auto; margin: 0 auto var(--sx-space-6); aspect-ratio: 100 / 185; container-type: inline-size; --label: clamp(48px, 17.4cqw, 84px); }
+  .sx-overlay .sx-flat { display: block; position: absolute; inset: 0; z-index: var(--sx-layer-base); }
   .sx-flat::after { content: ''; position: absolute; inset: 0; background: repeating-linear-gradient(0deg, rgba(255,255,255,.05) 0 8.33%, rgba(0,0,0,.12) 8.33% 16.66%), radial-gradient(ellipse at 50% 55%, rgba(255,255,215,.12), rgba(0,0,0,.3) 95%); }
-  .sx-flat .sx-lines { inset: 3% 5%; width: 90%; height: 94%; stroke-width: 4; z-index: 1; }
+  .sx-flat .sx-lines { inset: 3% 5%; width: 90%; height: 94%; stroke-width: 4; z-index: var(--sx-layer-raised); }
   /* The pitch is stretched, so the centre circle is drawn separately to stay round. */
   .sx-flat-circle { position: absolute; left: 50%; top: 50%; width: 27%; aspect-ratio: 1; translate: -50% -50%; border: 2px solid #f4f6ee; border-radius: 50%; opacity: .9; }
   .sx-marker { left: calc(var(--fx) * 1%); top: calc(var(--fy) * 1%); }
@@ -163,35 +163,35 @@ body.sx-dragging, body.sx-dragging * { cursor: grabbing !important; user-select:
   /* Sheets */
   .sx-has-sheet { padding-bottom: 62vh; }
   .sx-menu-layer { position: static; width: auto; height: auto; transform: none; margin: 0; }
-  .sx-menu, .sx-squad.sx-sheet, .sx-movebar, .sx-picker { position: fixed; left: 0; right: 0; bottom: 0; z-index: 20; width: auto; margin: 0; background: var(--sx-surface); border: 0; border-top: 1px solid var(--sx-edge-strong); box-shadow: 0 -18px 40px rgba(0,0,0,.6); padding: 4px 16px calc(16px + env(safe-area-inset-bottom)); visibility: visible !important; animation: sx-sheet-up var(--sx-duration-standard) var(--sx-ease-crisp); }
+  .sx-menu, .sx-squad.sx-sheet, .sx-movebar, .sx-picker { position: fixed; left: 0; right: 0; bottom: 0; z-index: var(--sx-layer-sheet); width: auto; margin: 0; background: var(--sx-surface); border: 0; border-top: 1px solid var(--sx-edge-strong); box-shadow: 0 -18px 40px rgba(0,0,0,.6); padding: var(--sx-space-1) var(--sx-space-4) calc(var(--sx-space-4) + env(safe-area-inset-bottom)); visibility: visible !important; animation: sx-sheet-up var(--sx-duration-standard) var(--sx-ease-crisp); }
   .sx-menu { max-height: 60vh; max-height: 60dvh; }
-  .sx-picker { padding-top: 16px; }
+  .sx-picker { padding-top: var(--sx-space-4); }
   .sx-squad.sx-sheet { height: 58vh; height: 58dvh; display: flex; flex-direction: column; padding-top: 10px; }
-  .sx-sheet .sx-squad-head { flex: none; width: 100%; margin: 0 0 10px; gap: 8px; }
+  .sx-sheet .sx-squad-head { flex: none; width: 100%; margin: 0 0 10px; gap: var(--sx-space-2); }
   .sx-sheet .sx-squad-head h2 { flex: 1; font-size: 26px; }
   .sx-sheet .sx-quiet, .sx-sheet .sx-count { display: none; }
   .sx-sheet .sx-sheet-close { display: grid; place-items: center; position: absolute; top: 6px; right: 4px; }
   .sx-sheet .sx-squad-head h2 { padding-right: 40px; }
-  .sx-sheet .sx-cards { flex: 1; min-height: 0; width: 100%; margin: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(98px, 1fr)); align-content: start; gap: 8px; overflow: hidden auto; padding: 4px; }
-  .sx-sheet .sx-card { width: 100%; height: 68px; padding: 8px 10px; }
+  .sx-sheet .sx-cards { flex: 1; min-height: 0; width: 100%; margin: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(98px, 1fr)); align-content: start; gap: var(--sx-space-2); overflow: hidden auto; padding: var(--sx-space-1); }
+  .sx-sheet .sx-card { width: 100%; height: 68px; padding: var(--sx-space-2) 10px; }
   .sx-sheet .sx-card-no { font-size: 26px; }
   .sx-sheet .sx-card-name { font-size: var(--sx-text-body-s); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
   .sx-touch-only { display: block; }
   .sx-picker-confirm.sx-touch-only { display: flex; }
-  .sx-menu-foot { flex-wrap: wrap; gap: 8px; }
+  .sx-menu-foot { flex-wrap: wrap; gap: var(--sx-space-2); }
   .sx-menu-foot .sx-secondary { flex: 1 1 auto; min-height: var(--sx-control-m); }
   .sx-menu-foot p { display: none; }
-  .sx-movebar { display: flex; align-items: center; gap: 12px; padding-top: 12px; }
+  .sx-movebar { display: flex; align-items: center; gap: var(--sx-space-3); padding-top: var(--sx-space-3); }
   .sx-movebar p { flex: 1; margin: 0; font-size: var(--sx-text-body-s); line-height: 1.35; color: var(--sx-text-soft); }
   .sx-movebar strong { display: block; color: var(--sx-text); font: 800 var(--sx-text-display-s)/1.1 var(--sx-font-display); text-transform: uppercase; }
-  .sx-squad { padding: 16px; }
+  .sx-squad { padding: var(--sx-space-4); }
   .sx-search { margin-left: 0; width: 100%; }
   .sx-search input { width: 100%; }
 }
 /* The narrowest phones: a taller pitch and tighter labels keep three abreast apart. */
 @media (max-width: 359px) {
   .sx-overlay { aspect-ratio: 100 / 215; --label: 17.6cqw; }
-  .sx-name { font-size: 10px; padding: 0 4px; }
+  .sx-name { font-size: 10px; padding: 0 var(--sx-space-1); }
   .sx-name-long { font-size: 8.5px; padding: 0 3px; }
   .sx-role { font-size: 9px; line-height: 10px; padding: 2px 3px; overflow-wrap: anywhere; }
 }
@@ -219,7 +219,7 @@ body.sx-dragging, body.sx-dragging * { cursor: grabbing !important; user-select:
 .sx-squad { animation: sx-fade var(--sx-duration-entrance) ease-out .2s backwards; }
 [data-card] { animation: sx-card-in var(--sx-duration-quick) ease-out backwards; }
 .sx-heading-text { display: inline-block; animation: sx-rise-small var(--sx-duration-standard) var(--sx-ease-crisp); }
-.sx-ghost-out { position: fixed; z-index: 30; margin: 0; pointer-events: none; }
+.sx-ghost-out { position: fixed; z-index: var(--sx-layer-drag); margin: 0; pointer-events: none; }
 
 /* Locked, from 15 minutes after kickoff: the XI is still there to read and share, and nothing invites a
    click. Empty positions fade; the formation is a label, not a control. */

@@ -75,6 +75,25 @@ describe('the public stylesheets take their values from the tokens', () => {
     expect(offenders).toEqual([]);
     expect(rules.filter(({ line }) => line.includes('cubic-bezier'))).toEqual([]);
   });
+  it('stacks only by the named layers', () => {
+    expect(rules.filter(({ line }) => /z-index:\s*-?\d/.test(line))).toEqual([]);
+    const used = new Set(rules.flatMap(({ line }) => [...line.matchAll(/z-index: var\(--sx-(layer-[a-z]+)\)/g)].map(([, token]) => token)));
+    expect([...used].sort()).toEqual(groups.filter((group) => group.kind === 'layer').flatMap((group) => group.tokens.map((token) => token.name)).sort());
+  });
+  it('the stacking order rises in the order it is listed', () => {
+    const order = groups.filter((group) => group.kind === 'layer').flatMap((group) => group.tokens.map((token) => Number(token.value)));
+    expect(order).toEqual([...order].sort((a, b) => a - b));
+    expect(new Set(order).size).toBe(order.length);
+  });
+  it('writes every on-scale gap as its spacing token', () => {
+    // Off-scale gaps (10px, 14px, 18px, …) stay as written: rounding them would move the layout. Gaps that
+    // scale with the pitch (var(--k)) belong to the pitch.
+    const scale = new Set(groups.filter((group) => group.kind === 'space').flatMap((group) => group.tokens.map((token) => token.value)));
+    const offenders = rules.filter(({ line }) => !pitch.some((selector) => line.startsWith(selector))).flatMap(({ path, line }) => [...line.matchAll(/(?<![\w-])(?:padding|margin|gap|row-gap|column-gap)(?:-[a-z-]+)?\s*:\s*([^;}]+)/g)]
+      .filter(([, value]) => !value.includes('var(--k)') && (value.match(/(?<![\w.-])\d+px\b/g) ?? []).some((px) => scale.has(px)))
+      .map(([declaration]) => ({ path, declaration })));
+    expect(offenders).toEqual([]);
+  });
   it('has no private names for token values', () => {
     expect(rules.filter(({ line }) => /var\(--(bg|surface|edge|edge-strong|text|soft|quiet|red|red-hover|red-deep|yellow|on-yellow|display|body|paper|ink)\)/.test(line))).toEqual([]);
   });

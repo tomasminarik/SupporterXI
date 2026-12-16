@@ -5,7 +5,7 @@
 .gp h1 { font: 800 min(108px, 18vw)/.92 var(--sx-font-display); text-transform: uppercase; }
 .gp h2 { font: 800 var(--sx-text-display-m)/1.1 var(--sx-font-display); text-transform: uppercase; scroll-margin-top: var(--sx-space-6); }
 .gp h3 { font: 600 var(--sx-text-label)/1.4 var(--sx-font-body); text-transform: uppercase; letter-spacing: .8px; color: var(--sx-text-quiet); margin-bottom: var(--sx-space-3); }
-.gp h3 span { margin-left: var(--sx-space-2); padding: 1px 8px; border: 1px solid var(--sx-edge-strong); color: var(--sx-text-soft); }
+.gp h3 span { margin-left: var(--sx-space-2); padding: 1px var(--sx-space-2); border: 1px solid var(--sx-edge-strong); color: var(--sx-text-soft); }
 .gp p { margin: 0; line-height: 1.5; }
 .gp-main a { color: var(--sx-text); text-underline-offset: 3px; }
 .gp-main a:hover { color: var(--sx-white); }
@@ -44,6 +44,9 @@
 .gp-control { display: inline-flex; align-items: center; padding: 0 var(--sx-space-4); border: 1px solid var(--sx-edge-control); background: var(--sx-surface); font-size: var(--sx-text-body-m); font-weight: 600; }
 .gp-focused { height: var(--sx-control-m); margin: var(--sx-space-2); outline: var(--sx-focus-ring); outline-offset: var(--sx-focus-offset); }
 .gp-lift { display: block; width: 120px; height: 64px; margin: var(--sx-space-3) 0 var(--sx-space-6) var(--sx-space-2); background: var(--sx-surface); border: 1px solid var(--sx-edge-strong); }
+.gp-layers { display: flex; align-items: flex-end; gap: var(--sx-space-1); height: 28px; }
+.gp-layers span { width: 12px; height: 8px; background: var(--sx-edge-strong); }
+.gp-layers span:last-child { height: 28px; background: var(--sx-text); }
 
 .gp-curve { display: block; width: 120px; height: 72px; color: var(--sx-text); }
 .gp-track { display: block; width: 100%; max-width: 420px; height: var(--sx-control-m); padding: 0 6px; background: var(--sx-surface); border: 1px solid var(--sx-edge); cursor: pointer; text-align: left; }

@@ -127,6 +127,10 @@ export default function Gameplan() {
         <h2 id="depth">Depth</h2>
         <p className="gp-lead">Three shadows, by how far something floats above the page.</p>
         <Rows tokens={only('shadow')} sample={(token) => <span className="gp-lift" style={{ boxShadow: `var(${name(token)})` }} />} />
+        <div className="gp-group"><h3>Stacking order</h3>
+          <p className="gp-lead">What sits on top of what, lowest first. Always stack by these names, never by a number.</p>
+          <Rows tokens={only('layer')} sample={(token) => <span className="gp-layers" aria-hidden="true">{only('layer').slice(0, only('layer').indexOf(token) + 1).map((step) => <span key={step.name} />)}</span>} />
+        </div>
       </section>
 
       <section aria-labelledby="states">

@@ -15,7 +15,7 @@ The redesign of 9–10 October 2026 is agreed and live, but its values were scat
 
 ## What is in it
 
-Colour roles, two typefaces and a size scale, a spacing scale and control heights, one motion curve with three speeds, three shadows, the focus ring, one grammar for interaction states, the logo rules, and the rules of use. `/gameplan` lists every value with its job.
+Colour roles, two typefaces and a size scale, a spacing scale and control heights, one motion curve with three speeds, three shadows, a named stacking order, the focus ring, one grammar for interaction states, the logo rules, and the rules of use. `/gameplan` lists every value with its job.
 
 ## What is not, and why
 
@@ -45,7 +45,7 @@ Colour roles, two typefaces and a size scale, a spacing scale and control height
 
    **Left as they are, on purpose:**
    - The pitch: its paint, its marker and label sizes (8.5–14px, tuned so labels fit in all 14 formations), the role tag's 12.5px, and the small shadow under a phone name label.
-   - Spacing. The spacing scale is for new work; moving existing gaps onto it would shift the pitch and the labels placed on it for no visible gain.
+   - Spacing. The spacing scale is for new work; moving existing gaps onto it would shift the pitch and the labels placed on it for no visible gain. (Step 5 later wrote the gaps that were already on the scale as tokens, without moving anything.)
    - A few sizes with layout tied to them: the formation button (48px tall, 24px type), formation chips (19px), phone headings (26px), the mobile logo (20px).
    - Delays, the loading pulse and the spinner.
    - Durations written in code (`motion.ts`, `lineup-editor.tsx`), which move with step 3.
@@ -66,10 +66,15 @@ Colour roles, two typefaces and a size scale, a spacing scale and control height
    Not made into components, on purpose: sheets and dialogs. Each has its own focus handling and positioning (`<dialog>` for sharing, a positioned group for the player menu); they share the panel's look through `.sx-panel` and the phone sheet rule in `lineup-editor.css`. A shared component is worth making when a third one is needed.
 4. **Done with step 3.** `/gameplan` shows every component with live examples (tiles can be pressed, the option list chosen) and the rules of use.
 
+5. **Done (16 December 2026, issue #48).** Stacking order and spacing, with no intended visible change:
+   - **Stacking order.** The seven raw `z-index` values are now tokens, lowest first: `--sx-layer-base` (0, the portrait pitch's grass), `-raised` (1, the formation button; the portrait pitch's lines), `-players` (2), `-menu` (6), `-picker` (8), `-sheet` (20, phone sheets and the skip link) and `-drag` (30, a dragged player). The numbers are the old ones, so nothing restacks. `/gameplan` lists them under Depth.
+   - **Spacing.** Every padding, margin and gap in the public stylesheets that was already on the scale (4, 8, 12, 16, 24, 32, 48px) is written as its `--sx-space-*` token: 176 values. The 111 off the scale (2, 3, 6, 10, 13, 14, 18, 20, 22, 28px and similar) stay as written, for the reason in step 2: rounding them moves the layout, the pitch labels included. Gaps that scale with the pitch (`var(--k)`) belong to the pitch and stay too.
+   - Unit tests now fail if a raw `z-index` or an on-scale gap written by hand returns to these stylesheets, or if the stacking order stops rising in the order listed.
+   - The admin keeps its own `z-index: 5` on its save bar (it does not use the tokens).
+
 ## Still open
 
-- A named stacking order (the stylesheets use seven raw `z-index` values).
-- Spacing in the existing screens is still written by hand (see step 2).
+- Nothing from the agreed plan. The off-scale gaps listed in step 5 move onto the scale only as part of a change that is allowed to move the layout.
 
 ## Verification (step 1)
 
@@ -81,6 +86,7 @@ Colour roles, two typefaces and a size scale, a spacing scale and control height
 | MVP-14 no tracking, indexing | `tests/browser/gameplan.spec.ts`: the page makes no API or third-party request and asks not to be indexed; the builder does not link to it. `tests/unit/design-tokens.test.ts`: the page's `noindex` does not depend on the site-wide setting. `tests/unit/site.test.ts` (unchanged): the rest of the site's indexing |
 | Builder and share image unchanged | Existing unit and browser suites pass unchanged |
 | Step 3: one set of parts | `tests/browser/gameplan.spec.ts`: the components on the page are pressed and chosen by mouse and keyboard; every existing builder, share, lock and memory test passes unchanged against the same components (MVP-03, 05, 08, 13) |
+| Step 5: stacking and spacing from tokens | `tests/unit/design-tokens.test.ts` "stacks only by the named layers", "the stacking order rises in the order it is listed", "writes every on-scale gap as its spacing token"; screenshots of the builder, `/gameplan` and the 404 page compared pixel for pixel against `main`; existing browser suites pass unchanged |
 | Step 2: values come from tokens | `tests/unit/design-tokens.test.ts` "the public stylesheets take their values from the tokens"; existing browser suites (including label overlap in all 14 formations and axe at four widths) pass unchanged, with and without motion |
 
 ## Pages built from it

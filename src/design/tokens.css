@@ -70,6 +70,15 @@
   --sx-shadow-panel: 0 18px 40px rgba(0, 0, 0, .6);
   --sx-shadow-dialog: 0 24px 60px rgba(0, 0, 0, .7);
 
+  /* Stacking order, lowest first. The gaps between numbers are the old raw values, kept so nothing moves. */
+  --sx-layer-base: 0;
+  --sx-layer-raised: 1;
+  --sx-layer-players: 2;
+  --sx-layer-menu: 6;
+  --sx-layer-picker: 8;
+  --sx-layer-sheet: 20;
+  --sx-layer-drag: 30;
+
   --sx-focus-ring: 3px solid #ffffff;
   --sx-focus-offset: 3px;
 }
