@@ -27,14 +27,14 @@ main:focus { outline: none; }
 .sx button { font-family: inherit; }
 /* Short states keep the footer at the bottom of the window. */
 .sx > main { min-height: calc(100vh - 176px); }
-.sx-fixture-message { padding-bottom: 8px; }
-.sx-skip { position: absolute; top: -100px; left: 16px; padding: 12px; background: var(--sx-text); color: var(--sx-page); z-index: 20; }
+.sx-fixture-message { padding-bottom: var(--sx-space-2); }
+.sx-skip { position: absolute; top: -100px; left: 16px; padding: var(--sx-space-3); background: var(--sx-text); color: var(--sx-page); z-index: var(--sx-layer-sheet); }
 .sx-skip:focus { top: 12px; }
 
 .sx-header .sx-share { margin-left: auto; }
-.sx-header { max-width: 1320px; margin: 0 auto; padding: 22px 32px; display: flex; align-items: center; gap: 14px; }
+.sx-header { max-width: 1320px; margin: 0 auto; padding: 22px var(--sx-space-8); display: flex; align-items: center; gap: 14px; }
 
-.sx-fixture { max-width: 1320px; margin: 0 auto; padding: 18px 32px 0; text-align: center; }
+.sx-fixture { max-width: 1320px; margin: 0 auto; padding: 18px var(--sx-space-8) 0; text-align: center; }
 /* On narrow screens the type follows the width, so the club's name always fits on one line. */
 .sx-headline { margin: 0; font: 800 min(132px, max(9.2vw, min(56px, 13vw)))/0.92 var(--sx-font-display); text-transform: uppercase; letter-spacing: -1px; text-wrap: balance; overflow-wrap: anywhere; }
 .sx-headline.sx-long { font-size: min(108px, max(7.4vw, min(48px, 13vw))); }
@@ -44,7 +44,7 @@ main:focus { outline: none; }
 .sx-opponent { color: var(--sx-white); }
 .sx-skeleton { display: inline-block; width: 5.4em; max-width: 60%; height: .7em; background: var(--sx-surface-active); animation: sx-pulse 1.4s ease-in-out infinite; }
 @keyframes sx-pulse { 50% { opacity: .45; } }
-.sx-details { margin: 22px 0 0; font-size: var(--sx-text-body-l); color: var(--sx-text-soft); display: flex; justify-content: center; gap: 8px 14px; flex-wrap: wrap; }
+.sx-details { margin: 22px 0 0; font-size: var(--sx-text-body-l); color: var(--sx-text-soft); display: flex; justify-content: center; gap: var(--sx-space-2) 14px; flex-wrap: wrap; }
 .sx-details > span + span::before { content: '/'; color: var(--sx-text-disabled); margin-right: 14px; }
 .sx-fixture-message .sx-details { display: block; max-width: 560px; margin: 18px auto 0; line-height: 1.6; }
 .sx-muted { color: var(--sx-text-quiet); }
@@ -55,10 +55,10 @@ main:focus { outline: none; }
 .sx-opponent, .sx-fixture:not(.sx-fixture-message) .sx-v { animation: sx-fade-in var(--sx-duration-entrance) ease-out backwards; }
 .sx-fixture:not(.sx-fixture-message) .sx-details { animation: sx-settle var(--sx-duration-entrance) var(--sx-ease-crisp) .08s backwards; }
 .sx-notice + .sx-squad { padding-top: 28px; }
-.sx-pending { margin: 48px auto 88px; text-align: center; color: var(--sx-text-quiet); font-size: var(--sx-text-body-m); }
-.sx-memory { max-width: 1376px; margin: 0 auto; padding: 0 32px 24px; font-size: var(--sx-text-caption); color: var(--sx-text-quiet); display: flex; align-items: center; gap: 8px; }
+.sx-pending { margin: var(--sx-space-12) auto 88px; text-align: center; color: var(--sx-text-quiet); font-size: var(--sx-text-body-m); }
+.sx-memory { max-width: 1376px; margin: 0 auto; padding: 0 var(--sx-space-8) var(--sx-space-6); font-size: var(--sx-text-caption); color: var(--sx-text-quiet); display: flex; align-items: center; gap: var(--sx-space-2); }
 .sx-memory-mark { flex: none; width: 16px; height: 16px; border-radius: 50%; border: 1px solid currentColor; display: grid; place-items: center; font-size: 10px; line-height: 1; }
-.sx-dev { max-width: 1256px; margin: 4px auto 8px; padding: 12px 18px; border: 1px dashed var(--sx-edge-strong); font-size: var(--sx-text-body-s); line-height: 1.5; color: var(--sx-text-soft); }
+.sx-dev { max-width: 1256px; margin: var(--sx-space-1) auto var(--sx-space-2); padding: var(--sx-space-3) 18px; border: 1px dashed var(--sx-edge-strong); font-size: var(--sx-text-body-s); line-height: 1.5; color: var(--sx-text-soft); }
 .sx-dev p { margin: 0; }
 .sx-dev a { color: var(--sx-text); }
 .sx-dev-controls { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 10px; }
@@ -72,27 +72,27 @@ main:focus { outline: none; }
 .sx-about summary:hover { color: var(--sx-text); }
 .sx-about p { max-width: 68ch; margin: 0 0 var(--sx-space-2); line-height: 1.55; color: var(--sx-text-soft); }
 .sx-about p:last-child { margin-bottom: var(--sx-space-4); }
-.sx-footer { max-width: 1376px; margin: 0 auto; padding: 24px 32px 32px; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px 24px; font-size: var(--sx-text-caption); color: var(--sx-text-quiet); border-top: 1px solid var(--sx-edge); }
+.sx-footer { max-width: 1376px; margin: 0 auto; padding: var(--sx-space-6) var(--sx-space-8) var(--sx-space-8); display: flex; flex-wrap: wrap; justify-content: space-between; gap: var(--sx-space-3) var(--sx-space-6); font-size: var(--sx-text-caption); color: var(--sx-text-quiet); border-top: 1px solid var(--sx-edge); }
 /* The contact address: a padded box so the link is easy to hit although the type is small. */
 .sx-footer-link { display: inline-block; margin: -6px 0; padding: 6px 0; color: var(--sx-text-soft); text-underline-offset: 3px; }
 .sx-footer-link:hover { color: var(--sx-text); }
 
 
 @media (max-width: 700px) {
-  .sx-header { padding: 16px; }
-  .sx-fixture { padding: 12px 16px 0; }
-  .sx-details { font-size: var(--sx-text-body-m); margin-top: 16px; gap: 4px 12px; }
-  .sx-details > span + span::before { margin-right: 12px; }
+  .sx-header { padding: var(--sx-space-4); }
+  .sx-fixture { padding: var(--sx-space-3) var(--sx-space-4) 0; }
+  .sx-details { font-size: var(--sx-text-body-m); margin-top: var(--sx-space-4); gap: var(--sx-space-1) var(--sx-space-3); }
+  .sx-details > span + span::before { margin-right: var(--sx-space-3); }
   /* The kickoff takes its own line, so no separator is left hanging at the start of one. */
   .sx-details > span:last-child { flex-basis: 100%; }
   .sx-details > span:last-child::before { content: none; }
   .sx-logo { height: 36px; font-size: 20px; padding-left: 13px; gap: 7px; }
   .sx-logo-disc { width: 26px; height: 26px; }
   .sx-share { height: var(--sx-control-s); padding: 0 14px; font-size: var(--sx-text-body-s); white-space: nowrap; }
-  .sx-dev { margin-left: 16px; margin-right: 16px; }
-  .sx-memory, .sx-footer, .sx-about { padding-left: 16px; padding-right: 16px; }
+  .sx-dev { margin-left: var(--sx-space-4); margin-right: var(--sx-space-4); }
+  .sx-memory, .sx-footer, .sx-about { padding-left: var(--sx-space-4); padding-right: var(--sx-space-4); }
   /* Two links stacked: the gap keeps their padded targets from touching. */
-  .sx-footer { flex-direction: column; gap: 12px; }
+  .sx-footer { flex-direction: column; gap: var(--sx-space-3); }
 }
 /* The narrowest phones: the logo collapses to its disc (red with a white XI), leaving room for the button. */
 @media (max-width: 359px) {
@@ -102,10 +102,10 @@ main:focus { outline: none; }
   .sx-logo-disc svg { width: 22px; height: 17px; }
 }
 @media (max-width: 792px) {
-  .sx-notice { margin-left: 16px; margin-right: 16px; flex-wrap: wrap; }
+  .sx-notice { margin-left: var(--sx-space-4); margin-right: var(--sx-space-4); flex-wrap: wrap; }
   .sx-notice-text { flex-basis: calc(100% - 42px); }
   .sx-notice > button, .sx-notice-actions { width: 100%; }
   .sx-notice-actions { flex-wrap: wrap; }
   .sx-notice-actions button { flex: 1 1 auto; }
-  .sx-notice-block { padding: 28px 20px 24px; }
+  .sx-notice-block { padding: 28px 20px var(--sx-space-6); }
 }

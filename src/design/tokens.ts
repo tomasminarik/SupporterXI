@@ -2,7 +2,7 @@
 // share image is drawn on a canvas) and for the reference page at /gameplan.
 // tests/unit/design-tokens.test.ts fails if this file and tokens.css disagree.
 export type Token = { name: string; value: string; use: string };
-export type TokenGroup = { title: string; layer: 'club' | 'product'; kind: 'colour' | 'font' | 'text' | 'space' | 'size' | 'motion' | 'shadow' | 'focus'; tokens: Token[] };
+export type TokenGroup = { title: string; layer: 'club' | 'product'; kind: 'colour' | 'font' | 'text' | 'space' | 'size' | 'motion' | 'shadow' | 'layer' | 'focus'; tokens: Token[] };
 
 const t = (name: string, value: string, use: string): Token => ({ name, value, use });
 
@@ -78,6 +78,15 @@ export const groups: TokenGroup[] = [
     t('shadow-marker', '0 8px 14px rgba(0, 0, 0, .4)', 'Markers and pills on the grass'),
     t('shadow-panel', '0 18px 40px rgba(0, 0, 0, .6)', 'Menus, pickers and sheets'),
     t('shadow-dialog', '0 24px 60px rgba(0, 0, 0, .7)', 'A dialog over the page'),
+  ] },
+  { title: 'Stacking order', layer: 'product', kind: 'layer', tokens: [
+    t('layer-base', '0', 'The portrait pitch\'s grass, under its lines'),
+    t('layer-raised', '1', 'One step up: the formation button over the pitch; the portrait pitch\'s lines'),
+    t('layer-players', '2', 'The players on the pitch'),
+    t('layer-menu', '6', 'The player menu'),
+    t('layer-picker', '8', 'The formation picker'),
+    t('layer-sheet', '20', 'Phone sheets; the skip link when it shows'),
+    t('layer-drag', '30', 'A player being dragged, above everything'),
   ] },
   { title: 'Focus', layer: 'product', kind: 'focus', tokens: [
     t('focus-ring', '3px solid #ffffff', 'Keyboard focus, on every control'),
