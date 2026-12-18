@@ -97,7 +97,7 @@
       "name": "Leny Yoro",
       "shirtNumber": 15,
       "active": true,
-      "unavailableUntilCleared": false
+      "unavailableUntilCleared": true
     },
     {
       "id": "3eed00c7-3f7e-400b-b2a6-10feb7f40c06",
@@ -1056,11 +1056,6 @@
     {
       "fixtureId": "88cfbc3b-7fb7-42e8-ae42-6c6635882073",
       "playerId": "8fff649c-a5d3-40de-ad88-efcc27c1bc55",
-      "status": "unavailable"
-    },
-    {
-      "fixtureId": "88cfbc3b-7fb7-42e8-ae42-6c6635882073",
-      "playerId": "fcb1eaae-7f56-4518-b235-617fe5a9c589",
       "status": "unavailable"
     },
     {
