@@ -744,7 +744,7 @@
         "status": "scheduled",
         "kickoff": {
           "kind": "confirmed",
-          "at": "2027-02-06T15:00:00Z"
+          "at": "2027-02-06T17:30:00Z"
         }
       },
       "overrides": {}
@@ -763,7 +763,7 @@
         "status": "scheduled",
         "kickoff": {
           "kind": "confirmed",
-          "at": "2027-02-10T20:00:00Z"
+          "at": "2027-02-09T20:15:00Z"
         }
       },
       "overrides": {}
@@ -782,7 +782,7 @@
         "status": "scheduled",
         "kickoff": {
           "kind": "confirmed",
-          "at": "2027-02-20T15:00:00Z"
+          "at": "2027-02-21T16:30:00Z"
         }
       },
       "overrides": {}
@@ -801,7 +801,7 @@
         "status": "scheduled",
         "kickoff": {
           "kind": "confirmed",
-          "at": "2027-02-27T15:00:00Z"
+          "at": "2027-02-28T16:30:00Z"
         }
       },
       "overrides": {}
